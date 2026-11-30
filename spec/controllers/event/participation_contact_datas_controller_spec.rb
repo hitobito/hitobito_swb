@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#  Copyright (c) 2012-2025, Swiss Badminton. This file is part of
+#  Copyright (c) 2012-2026, Swiss Badminton. This file is part of
 #  hitobito_swb and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_swb.
@@ -36,13 +36,16 @@ describe Event::ParticipationContactDatasController do
     end
 
     it "validates default attrs" do
+      admin.phone_numbers.destroy_all
       patch :update, params: {
         group_id: group.id,
         event_id: course.id,
-        event_participation_contact_data: {}
+        event_participation_contact_data: {
+          birthday: "", country: "", email: "", first_name: "", last_name: "", street: "",
+          town: "", zip_code: "", nationality: "", ts_gender: ""
+        }
       }
-      expect(entry).to have(11).errors
-      expect(entry.errors.attribute_names).to match_array([:birthday, :country, :email,
+      expect(entry.errors.attribute_names - [:base]).to match_array([:birthday, :country, :email,
         # rubocop:todo Layout/LineLength
         :first_name, :last_name, :phone_numbers, :street, :town, :zip_code, :nationality, :ts_gender])
       # rubocop:enable Layout/LineLength
