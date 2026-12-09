@@ -1,0 +1,51 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "a8ecc520b8592a0756ca138d275360a9cdac723b7d9d3ca56feeeec56e635645",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/swb_import/pusher.rb",
+      "line": 48,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.execute(\"SELECT 'SELECT SETVAL(' ||\\n  quote_literal(quote_ident(PGT.schemaname) || '.' || quote_ident(S.relname)) ||\\n  ', COALESCE(MAX(' ||quote_ident(C.attname)|| '), 1) + #{sequence_offset}) FROM ' ||\\n  quote_ident(PGT.schemaname)|| '.'||quote_ident(T.relname)|| ';' as query\\n  FROM pg_class AS S,\\n  pg_depend AS D,\\n  pg_class AS T,\\n  pg_attribute AS C,\\n  pg_tables AS PGT\\n  WHERE S.relkind = 'S'\\n  AND T.relname IN ('groups', 'roles')\\n  AND S.oid = D.objid\\n  AND D.refobjid = T.oid\\n  AND D.refobjid = C.attrelid\\n  AND D.refobjsubid = C.attnum\\n  AND T.relname = PGT.tablename\\n  ORDER BY S.relname;\\n\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "SwbImport::Pusher",
+        "method": "update_sequences"
+      },
+      "user_input": "sequence_offset",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only an integer read from the import offset file is interpolated, no request input."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "faeb9023affb25f7186dfc1998e5cf078e7e0821efd71e0d886bea48c54ad1c5",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/invoice/verein_reduced_item.rb",
+      "line": 14,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Group::Verein.joins(\"LEFT JOIN teams ON teams.group_id = groups.id AND #{top_league_condition}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Invoice::VereinReducedItem",
+        "method": "teams_condition"
+      },
+      "user_input": "top_league_condition",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "The league condition is sanitized with bound constants, no request input."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
