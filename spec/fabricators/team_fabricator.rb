@@ -7,7 +7,7 @@
 
 Fabricator(:team) do
   group
-  name { |attrs| [Faker::Team.name, attrs[:league]].join(" - ") }
+  name { |attrs| [Faker::Team.name, attrs[:league], Fabricate.sequence(:team_number)].join(" - ") }
   year { Time.zone.today.year }
   league { Team::LEAGUES.sample }
 end
