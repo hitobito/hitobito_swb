@@ -23,7 +23,7 @@ describe PersonDecorator do
     subject(:label) { person.decorate.as_typeahead[:label] }
 
     it "includes id" do
-      expect(label).to eq "Max Muster / Maxi, Bern (2014); 123"
+      expect(label).to eq "Max Muster / Maxi, Bern (2014; 123)"
     end
   end
 end
