@@ -102,7 +102,7 @@ of Swiss Badminton.
         * Medien: []  --  (Group::RegionKontakte::Medien)
         * Partner: []  --  (Group::RegionKontakte::Partner)
         * Ehrenmitglied: []  --  (Group::RegionKontakte::Ehrenmitglied)
-        * Partner: []  --  (Group::RegionKontakte::Volunteer)
+        * Ehrenamtlich: []  --  (Group::RegionKontakte::Volunteer)
     * Verein < Region
       * Verein
         * J+S Coach: [:group_read]  --  (Group::Verein::JSCoach)
@@ -146,7 +146,7 @@ of Swiss Badminton.
         * Medien: []  --  (Group::VereinKontakte::Medien)
         * Partner: []  --  (Group::VereinKontakte::Partner)
         * Ehrenmitglied: []  --  (Group::VereinKontakte::Ehrenmitglied)
-        * Partner: []  --  (Group::VereinKontakte::Volunteer)
+        * Ehrenamtlich: []  --  (Group::VereinKontakte::Volunteer)
     * Center (Mitglied) < Dachverband
       * Center (Mitglied)
         * Direktion: [:group_full]  --  (Group::Center::Direktion)
