@@ -481,7 +481,7 @@ fr:
 
       group/region_kontakte/partner: Partenaire
 
-      group/region_kontakte/volunteer: Partenaire
+      group/region_kontakte/volunteer: Ehrenamtlich
 
       group/verein/ethik:
         one: "Responsable de l'éthique"
@@ -661,7 +661,7 @@ fr:
 
       group/verein_kontakte/partner: Partenaire
 
-      group/verein_kontakte/volunteer: Partenaire
+      group/verein_kontakte/volunteer: Ehrenamtlich
 
       group/center/direktion: Direction
 
