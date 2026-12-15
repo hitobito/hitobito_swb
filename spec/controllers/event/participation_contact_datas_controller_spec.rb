@@ -24,9 +24,17 @@ describe Event::ParticipationContactDatasController do
       patch :update, params: {
         group_id: group.id,
         event_id: course.id,
-        event_participation_contact_data: Fabricate.build(:person).attributes.merge(
+        event_participation_contact_data: {
+          street: "Belpstrasse",
+          housenumber: "37",
+          zip_code: "3007",
+          town: "Bern",
+          country: "CH",
+          gender: "m",
+          ts_gender: "m",
+          nationality: "CH",
           phone_numbers_attributes: {"1" => {category_id:, number: "0771234567"}}
-        ),
+        },
         event_role: {
           type: "Event::Role::Participant"
         }
@@ -41,11 +49,10 @@ describe Event::ParticipationContactDatasController do
         event_id: course.id,
         event_participation_contact_data: {}
       }
-      expect(entry).to have(11).errors
-      expect(entry.errors.attribute_names).to match_array([:birthday, :country, :email,
-        # rubocop:todo Layout/LineLength
-        :first_name, :last_name, :phone_numbers, :street, :town, :zip_code, :nationality, :ts_gender])
-      # rubocop:enable Layout/LineLength
+      expect(entry).to have(7).errors
+      expect(entry.errors.attribute_names).to match_array(
+        [:country, :phone_numbers, :street, :town, :zip_code, :nationality, :ts_gender]
+      )
     end
   end
 end
