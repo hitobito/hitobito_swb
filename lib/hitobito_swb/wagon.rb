@@ -40,8 +40,6 @@ module HitobitoSwb
       Role::List.prepend Swb::Role::List
       Import::PersonImporter.prepend Swb::Import::PersonImporter
 
-      PersonDecorator.prepend Swb::PersonDecorator
-
       PeopleHelper.prepend Swb::PeopleHelper
       LayoutHelper.prepend Swb::LayoutHelper
       StandardFormBuilder.prepend Swb::StandardFormBuilder
