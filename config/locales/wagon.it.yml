@@ -400,7 +400,7 @@ it:
 
       group/region_kontakte/partner: Partner
 
-      group/region_kontakte/volunteer: Ehrenamtlich
+      group/region_kontakte/volunteer: Partner
 
       group/verein/ethik:
         one: "Verantwortliche:r Ethik"
@@ -548,7 +548,7 @@ it:
 
       group/verein_kontakte/partner: Partner
 
-      group/verein_kontakte/volunteer: Ehrenamtlich
+      group/verein_kontakte/volunteer: Partner
 
       group/center/direktion: Direktion
 
