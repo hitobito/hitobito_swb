@@ -3,4 +3,11 @@
 -#  or later. See the COPYING file at the top-level directory or at
 -#  https://github.com/hitobito/hitobito_swb.
 
-= render 'people/swb_fields', f: f
+= contact_data_field(f, :nationality, event:) { f.labeled_country_select(:nationality) }
+= contact_data_field(f, :international_player_id, event:) { f.labeled_input_field(:international_player_id) }
+= contact_data_field(f, :emergency_contact, event:) { f.labeled_input_field(:emergency_contact) }
+= f.labeled(t('people.swb_fields.label_email_settings')) do
+  = contact_data_field(f, :advertising, event:) do
+    = f.input_field(:advertising, caption: t('people.swb_fields.caption_advertising'))
+  = contact_data_field(f, :newsletter, event:) do
+    = f.input_field(:newsletter, caption: t('people.swb_fields.caption_newsletter'))
