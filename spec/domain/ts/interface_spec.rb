@@ -77,6 +77,15 @@ describe Ts::Interface, :tests_ts_api do
     expect(latest_log.payload.dig("response", "xml")).to eq sucessfull_response_body(model.ts_model)
   end
 
+  it "#post stores ts_code even if model is invalid" do
+    response_body = sucessfull_response_body(model.ts_model)
+    model.update_columns(ts_code: nil, email: "invalid")
+    stub_api_request(:post, "/Group", request_body: model.ts_model.to_xml, response_body:)
+
+    interface.post
+    expect(model.reload.ts_code).to eq "368f12eb-1eed-48a0-9381-fa7d42fdcf00"
+  end
+
   it "#put logs error without request when no ts_code is set" do
     model.update!(ts_code: nil)
     expect { interface.put }.to change { model.ts_logs.count }.by(1)
