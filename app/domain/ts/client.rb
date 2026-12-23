@@ -40,7 +40,7 @@ class Ts::Client
   end
 
   def search(q)
-    request(:get, build_url("?q=#{q}"))
+    request(:get, build_url("?q=#{ERB::Util.url_encode(q)}"))
   end
 
   def post(payload)

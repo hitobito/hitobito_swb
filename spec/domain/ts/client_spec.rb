@@ -25,6 +25,13 @@ describe Ts::Client, :tests_ts_api do
       expect(operation.entity).to eq entity
     end
 
+    it "encodes search text" do
+      stub_api_request(:get, "/Group/?q=Gr%C3%BCnfeld%20AG",
+        response_body: sucessfull_response_body(entity))
+
+      expect(client.search("Grünfeld AG")).to be_success
+    end
+
     it "can update entity" do
       stub_api_request(:put, sub_path, request_body: entity.to_xml,
         response_body: sucessfull_response_body(entity))
