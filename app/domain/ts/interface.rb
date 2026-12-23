@@ -19,7 +19,7 @@ class Ts::Interface
 
   def post
     request(:post, ts_model.to_xml) do |response|
-      model.update!(ts_code: response.entity.code) if response.success?
+      model.update_columns(ts_code: response.entity.code) if response.success?
     end
   end
 
