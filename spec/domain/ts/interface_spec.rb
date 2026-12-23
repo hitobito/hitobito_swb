@@ -77,9 +77,11 @@ describe Ts::Interface, :tests_ts_api do
     expect(latest_log.payload.dig("response", "xml")).to eq sucessfull_response_body(model.ts_model)
   end
 
-  it "#put raises when no ts_code is set" do
+  it "#put logs error without request when no ts_code is set" do
     model.update!(ts_code: nil)
-    expect { interface.put }.to raise_error "Need ts_code"
+    expect { interface.put }.to change { model.ts_logs.count }.by(1)
+    expect(latest_log.level).to eq "error"
+    expect(latest_log.message).to start_with "Ts::Interface::MissingCode - Need ts_code"
   end
 
   describe "errors" do
@@ -155,9 +157,11 @@ describe Ts::Interface, :tests_ts_api do
       end.to change { model.ts_logs.count }.by(1)
     end
 
-    it "#put raises when parent entity has no code" do
+    it "#put logs error without request when parent entity has no code" do
       person.update(ts_code: nil)
-      expect { interface.put }.to raise_error "Need nested model ts_code"
+      expect { interface.put }.to change { model.ts_logs.count }.by(1)
+      expect(model.ts_logs.last.message)
+        .to start_with "Ts::Interface::MissingCode - Need nested model ts_code"
     end
   end
 end
