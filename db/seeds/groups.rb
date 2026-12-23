@@ -26,6 +26,8 @@ Group::Dachverband.seed_once(:parent_id,
   email: "info@swiss-badminton.ch",
   ts_code: "B8EA3AEF-07B0-4981-90F3-2E6A62AF9823")
 
-seed_contact_account(PhoneNumber, :office, number: "+41 31 359 72 55")
-seed_contact_account(PhoneNumber, :other, number: "+41 31 359 72 59", label: "Fax")
-seed_contact_account(SocialAccount, :website, name: "http://www.swiss-badminton.ch")
+unless Rails.env.test? # categories are provided via fixtures in tests
+  seed_contact_account(PhoneNumber, :office, number: "+41 31 359 72 55")
+  seed_contact_account(PhoneNumber, :other, number: "+41 31 359 72 59", label: "Fax")
+  seed_contact_account(SocialAccount, :website, name: "http://www.swiss-badminton.ch")
+end
