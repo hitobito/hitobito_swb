@@ -22,4 +22,11 @@ describe Ts::WriteJob do
     expect(interface).to receive(:put)
     described_class.new(person.to_global_id, :put).perform
   end
+
+  it "logs put of entity without ts_code instead of failing" do
+    person.update_columns(ts_code: nil)
+    expect do
+      described_class.new(person.to_global_id, :put).perform
+    end.to change { person.ts_logs.count }.by(1)
+  end
 end

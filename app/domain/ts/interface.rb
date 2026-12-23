@@ -6,6 +6,8 @@
 #  https://github.com/hitobito/hitobito_swb.
 #
 class Ts::Interface
+  class MissingCode < StandardError; end
+
   attr_reader :model, :nesting
 
   delegate :ts_model, to: :model
@@ -27,11 +29,13 @@ class Ts::Interface
   end
 
   def put
-    fail "Need ts_code" unless ts_code?
-    fail "Need nested model ts_code" if nested? && nesting.code.blank?
+    fail MissingCode, "Need ts_code" unless ts_code?
+    fail MissingCode, "Need nested model ts_code" if nested? && nesting.code.blank?
 
     code = ts_model.code unless nested?
     request(:put, code, ts_model.to_xml)
+  rescue MissingCode => e
+    LogEntry.new(model, nil, e).create!
   end
 
   def client
