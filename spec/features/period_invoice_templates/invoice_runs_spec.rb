@@ -10,6 +10,11 @@ require "spec_helper"
 describe PeriodInvoiceTemplates::InvoiceRunsController, js: true do
   subject { page }
 
+  before do
+    Group::Region.update_all(created_at: Time.zone.local(2026, 1, 1))
+    travel_to(Time.zone.local(2026, 6, 1))
+  end
+
   let(:user) { people(:leader) }
   let!(:finance_role) { Group::DachverbandGeschaeftsstelle::Finanzen.create!(person: user, group: groups(:root_gs)) }
   let(:group) { groups(:root) }
